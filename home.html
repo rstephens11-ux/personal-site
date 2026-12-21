@@ -97,6 +97,7 @@
   var fade = document.getElementById('fadein');
   var background = document.querySelector('.bg-house');
   var hotspots = document.querySelector('.house-hotspots');
+  var truck = document.querySelector('.arrive');
   function alignGarage(){
     // Same cover scale and center/30% offset as .bg-house; never moves the scene.
     var w = background.clientWidth, h = background.clientHeight;
@@ -116,9 +117,26 @@
     var mailboxBottom = offsetY + 1439 * scale;
     var mailboxDown = Math.max(0, Math.min(80, h - 8 - mailboxBottom));
     document.querySelector('.mailbox-link').setAttribute('transform', 'translate(0 ' + (mailboxDown / scale) + ')');
+    // Park the truck on the gravel right of the car: a fixed spot in house-hero.png, like the hotspots.
+    // Its on-screen size is unchanged (134px parked, 223px at the start of the pull-in).
+    var left = (w - 1505 * scale) * .5;
+    var parkW = 134, parkH = parkW * 398 / 473, startW = 223, startH = startW * 398 / 473;
+    var parkX = left + 1290 * scale;
+    // Narrow phones crop off the right of the picture; keep the truck on screen there,
+    // and bring it forward down the driveway so it parks in front of the car, not on top of it.
+    var shiftX = Math.min(w - 8 - parkW / 2, Math.max(8 + parkW / 2, parkX)) - parkX;
+    var leftEdge = (parkX + shiftX - parkW / 2 - left) / scale;
+    var wheelsY = leftEdge < 1145 ? 1440 : 1330;
+    truck.style.setProperty('--park-x', (parkX + shiftX) + 'px');
+    truck.style.setProperty('--park-y', (offsetY + wheelsY * scale - parkH / 2) + 'px');
+    // It pulls in from the original design's start point on the gravel (lower, and closer to the camera).
+    truck.style.setProperty('--start-x', (left + 1130 * scale + shiftX) + 'px');
+    truck.style.setProperty('--start-y', (offsetY + Math.max(1432, wheelsY + 130) * scale - startH / 2) + 'px');
   }
   alignGarage();
   new ResizeObserver(alignGarage).observe(background);
+  // Once parked, drop the finished animation so resizing moves the truck with the picture.
+  truck.addEventListener('animationend', function(){ truck.style.animation = 'none'; });
   if(fade){
     setTimeout(function(){ fade.classList.add('off'); }, 200);
     setTimeout(function(){ fade.remove(); }, 800);

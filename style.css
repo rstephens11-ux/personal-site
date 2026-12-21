@@ -86,15 +86,16 @@ body{
 .fade-in.off{opacity:0;pointer-events:none;transition:opacity .55s ease}
 
 /* truck pull-in animation on home page */
-.arrive{position:absolute;left:91.36%;top:70.01%;z-index:1;width:134px;pointer-events:none;
+/* --park-* and --start-* are set by home.html from house-hero.png coordinates; the % values are the no-JS fallback. */
+.arrive{position:absolute;left:var(--park-x,91.36%);top:var(--park-y,70.01%);z-index:1;width:134px;pointer-events:none;
   transform:translate(-50%,-50%);
   animation:pullin 1.6s .65s cubic-bezier(.4,0,.3,1) both;}
 .arrive .truck{position:relative;width:100%}
 .arrive .truck img{width:100%;height:auto;display:block;filter:drop-shadow(0 5px 10px rgba(0,0,0,.55))}
 @keyframes pullin{
-  0%{left:75.05%;top:87.71%;width:223px;transform:translate(-50%,-50%);opacity:0}
+  0%{left:var(--start-x,75.05%);top:var(--start-y,87.71%);width:223px;transform:translate(-50%,-50%);opacity:0}
   12%{opacity:1}
-  100%{left:91.36%;top:70.01%;width:134px;transform:translate(-50%,-50%);opacity:1}
+  100%{left:var(--park-x,91.36%);top:var(--park-y,70.01%);width:134px;transform:translate(-50%,-50%);opacity:1}
 }
 .hero-name{position:relative;z-index:2;font-family:var(--pix);font-weight:400;font-size:clamp(3.2rem,13vw,9rem);line-height:.9;color:var(--white);letter-spacing:.02em;transform:translateY(-14vh)}
 .hero-name .dot{color:var(--cyan)}

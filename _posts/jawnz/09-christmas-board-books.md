@@ -24,3 +24,7 @@ Most of the work was getting faces right. The first round of the cat looked like
 The cover lettering was its own fight. Every font I tried looked cheap, like a default font instead of something hand made, so the title ended up hand painted by the rig too. The cover is the lighthouse picture.
 
 24 pages, 12 print files, and a lot of me saying "that doesn't look like them."
+
+**Update:** the printed copy showed up. Thick cardboard pages, rounded corners, the whole thing. I am officially a published author.
+
+![the printed book](photos/christmas-board-book-printed.jpg)

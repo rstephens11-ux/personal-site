@@ -14,9 +14,9 @@ specs:
 tag: Home Project
 ---
 
-Made a Montessori-style bookshelf for my son. The books face out instead of spine-out, so he can see the covers and grab what he wants on his own. Pine for the shelves, Baltic birch plywood for the sides, and pocket holes holding it all together. Nothing fancy.
+Over Christmas Break I finally had some time to make a Montessori-style bookshelf for my son! The books face out instead of spine-out, so he can see the covers and grab what he wants on his own. Pine for the shelves, Baltic birch plywood for the sides, and pocket holes holding it all together. Nothing fancy.
 
-My wife painted it with milk paint, which honestly is what makes it look great.
+My wife painted it with milk paint, which honestly is what makes it look great. My son is pretty lucky!! 
 
 ![the finished bookshelf, painted and full of books](photos/bookshelf-finished.jpg)
 

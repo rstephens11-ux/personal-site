@@ -5,14 +5,17 @@
     if(!bar)return;
     var articles=Array.from(list.querySelectorAll('article.record'));
     var buttons=Array.from(bar.querySelectorAll('button'));
+    var lastSort=null; // a category filter keeps whichever sort was picked last
     buttons.forEach(function(button){
       button.addEventListener('click',function(){
         buttons.forEach(function(b){b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button));});
-        var filter=button.dataset.filter,sort=button.dataset.sort;
+        var filter=button.dataset.filter,sort=button.dataset.sort||lastSort;
+        if(button.dataset.sort)lastSort=button.dataset.sort;
         var visible=articles.filter(function(a){return !filter||filter==='all'||a.dataset.category===filter;});
         if(sort)visible.sort(function(a,b){
           var da=a.dataset.date||'',db=b.dataset.date||'';
-          if(da===db)return 0;
+          // Same month: the post added later counts as newer.
+          if(da===db)return sort==='newest'?articles.indexOf(b)-articles.indexOf(a):articles.indexOf(a)-articles.indexOf(b);
           // An ongoing post counts as the most current: it leads under Newest,
           // and drops to the end under Oldest.
           if(da==='ongoing'||db==='ongoing'){
@@ -31,6 +34,9 @@
         });
       });
     });
+    // A page can open pre-sorted by marking its sort button active in the HTML.
+    var start=buttons.find(function(b){return b.dataset.sort&&b.classList.contains('active');});
+    if(start)start.click();
   });
 })();
 

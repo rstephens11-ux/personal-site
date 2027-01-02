@@ -8,7 +8,7 @@ order: 12
 accent: coral
 specs:
   Inspired by: MTV's Celebrity Deathmatch (1998)
-  Episodes so far: 2 (a third is in the edit)
+  Episodes so far: 3
   Made with: AI, two 3090s and poor judgment
   Purpose: entertainment only
   Status: ongoing
@@ -26,3 +26,4 @@ Watch:
 
 - [Episode 1: Wang vs Tibo](https://www.youtube.com/watch?v=MTjIpURCvsI) (YouTube)
 - [Episode 2: Jensen vs the entire Nvidia board](https://www.youtube.com/watch?v=SJed99oK9DI) (YouTube)
+- [Episode 3: Jensen Returns](https://www.youtube.com/watch?v=lK_Z63eOwRU) (YouTube)
